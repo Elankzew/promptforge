@@ -1,0 +1,29 @@
+prompt: support_triage.prompt.md
+cases:
+  - name: classifies refund request
+    tags: [billing, json]
+    variables:
+      ticket: "I was charged twice this month and need a refund."
+    mock_output: '{"category":"billing","priority":"medium","summary":"Customer was charged twice and requests a refund."}'
+    expected:
+      - type: json_valid
+      - type: json_path_equals
+        path: $.category
+        value: billing
+      - type: contains
+        value: refund
+        case_sensitive: false
+
+  - name: classifies broken export
+    tags: [bug, json]
+    variables:
+      ticket: "CSV export fails with a 500 error on every workspace."
+    mock_output: '{"category":"bug","priority":"high","summary":"CSV export returns 500 for all workspaces."}'
+    expected:
+      - type: json_valid
+      - type: json_path_equals
+        path: $.category
+        value: bug
+      - type: json_path_equals
+        path: $.priority
+        value: high
